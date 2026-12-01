@@ -135,3 +135,6 @@ while 1:
    if h in ID:
     i=1<<ID[h];bm&=~i;bk&=~i
   g=post("/move",{"game":g["game"],"move":ch(bm,bk,wm,wk,sd)})
+
+# e
+# p
