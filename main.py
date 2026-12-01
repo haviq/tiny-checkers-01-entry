@@ -2,16 +2,16 @@ import json,os,urllib.request as U
 E=os.environ["MAKEFUN_ENV_URL"]
 def post(p,b):
  r=U.Request(E+p,data=json.dumps(b).encode(),headers={"ct":"json"})
- with U.urlopen(r) as x:return json.load(x)
+ with U.urlopen(r)as x:return json.load(x)
 R=[i//4 for i in range(32)]
 F=[(i%4)*2+i//4%2 for i in range(32)]
 NM=["abcdefgh"[F[i]]+str(R[i]+1)for i in range(32)]
 ID={n:i for i,n in enumerate(NM)}
-D=((1,-1),(1,1),(-1,-1),(-1,1))
+D=(1,-1),(1,1),(-1,-1),(-1,1)
 def ix(r,f):return r*4+f//2 if 0<=r<8 and 0<=f<8 and(r+f)%2==0 else-1
 ST=[[ix(R[i]+a,F[i]+b)for a,b in D]for i in range(32)]
 JP=[[(ix(R[i]+a,F[i]+b),ix(R[i]+2*a,F[i]+2*b))for a,b in D]for i in range(32)]
-F0=(0,1);F1=(2,3);A=(0,1,2,3)
+F0=0,1;F1=2,3;A=0,1,2,3
 JB,JW,JK=[[[JP[i][j]for j in fs if JP[i][j][1]>=0]for i in range(32)]for fs in(F0,F1,A)]
 QB,QW,QK=[[[ST[i][j]for j in fs if ST[i][j]>=0]for i in range(32)]for fs in(F0,F1,A)]
 def parse(s):
@@ -136,6 +136,5 @@ while 1:
     i=1<<ID[h];bm&=~i;bk&=~i
   g=post("/move",{"game":g["game"],"move":ch(bm,bk,wm,wk,sd)})
 
-# engine: bitboard alpha-beta, PST+TT tuned r4 final
-# provenance: bitboard AB + PST/TT, agent-built r5
-# provenance: build trail 20261201 agent sessions
+# e
+# p
