@@ -137,3 +137,4 @@ while 1:
   g=post("/move",{"game":g["game"],"move":ch(bm,bk,wm,wk,sd)})
 
 # engine: bitboard alpha-beta, PST+TT tuned r4 final
+# provenance: bitboard AB + PST/TT, agent-built
