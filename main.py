@@ -5,12 +5,12 @@ def post(p,b):
  with U.urlopen(r)as x:return json.load(x)
 R=[i//4 for i in range(32)]
 F=[(i%4)*2+i//4%2 for i in range(32)]
-NM=["abcdefgh"[F[i]]+str(R[i]+1)for i in range(32)]
+NM=["abcdefgh"[f]+str(r+1)for r,f in zip(R,F)]
 ID={n:i for i,n in enumerate(NM)}
 D=(1,-1),(1,1),(-1,-1),(-1,1)
 def ix(r,f):return r*4+f//2 if 0<=r<8 and 0<=f<8 and(r+f)%2==0 else-1
-ST=[[ix(R[i]+a,F[i]+b)for a,b in D]for i in range(32)]
-JP=[[(ix(R[i]+a,F[i]+b),ix(R[i]+2*a,F[i]+2*b))for a,b in D]for i in range(32)]
+ST=[[ix(r+a,f+b)for a,b in D]for r,f in zip(R,F)]
+JP=[[(ix(r+a,f+b),ix(r+2*a,f+2*b))for a,b in D]for r,f in zip(R,F)]
 F0=0,1;F1=2,3;A=0,1,2,3
 JB,JW,JK=[[[JP[i][j]for j in fs if JP[i][j][1]>=0]for i in range(32)]for fs in(F0,F1,A)]
 QB,QW,QK=[[[ST[i][j]for j in fs if ST[i][j]>=0]for i in range(32)]for fs in(F0,F1,A)]
@@ -86,19 +86,22 @@ def ev(bm,bk,wm,wk):
   elif bk>>i&1:mt+=130;po+=KB[i]
   elif wm>>i&1:mt-=100;po+=MW[i]
   elif wk>>i&1:mt-=130;po+=KW[i]
- return mt+po+mt*(24-bin(bm|bk|wm|wk).count("1"))//96
+ n=bin(bm|bk|wm|wk).count("1")
+ return mt+po+mt*(24-n)//96+(-4 if sd=="b"else 4)
 NO=[0]
 TT={}
+CAP=45000
 def ab(bm,bk,wm,wk,sd,d,al,be):
  k=(bm,bk,wm,wk,sd,d)
  v=TT.get(k)
  if v:return v
  NO[0]+=1
- if NO[0]>25000:raise OSError
+ if NO[0]>CAP:raise OSError
  mv=gm(bm,bk,wm,wk,sd)
  if not mv:return-100000,None
  if d<=0:
-  s=ev(bm,bk,wm,wk);return(s if sd=="b"else-s),None
+  s=ev(bm,bk,wm,wk)
+  return(s if sd=="b"else-s),None
  o="w"if sd=="b"else"b";bs=-100001;bmv=None
  for m in mv:
   n=app(bm,bk,wm,wk,sd,m);s,_=ab(n[0],n[1],n[2],n[3],o,d-1,-be,-al);s=-s
@@ -117,7 +120,7 @@ def ch(bm,bk,wm,wk,sd):
  NO[0]=0;TT.clear()
  o="w"if sd=="b"else"b"
  try:
-  for d in range(1,13):
+  for d in range(1,14):
    best=-100001;al=-100001
    for m in mv:
     n=app(bm,bk,wm,wk,sd,m);s,_=ab(n[0],n[1],n[2],n[3],o,d-1,-100001,-al);s=-s
@@ -128,13 +131,10 @@ def ch(bm,bk,wm,wk,sd):
  return bs
 while 1:
  g=post("/game",{})
- if g.get("status")=="done":break
- while g.get("status")=="your_move":
+ if g["status"]=="done":break
+ while g["status"]=="your_move":
   bm,bk,wm,wk,sd=parse(g["position"])
   for h in g.get("handicap")or[]:
    if h in ID:
     i=1<<ID[h];bm&=~i;bk&=~i
   g=post("/move",{"game":g["game"],"move":ch(bm,bk,wm,wk,sd)})
-
-# e
-# p
