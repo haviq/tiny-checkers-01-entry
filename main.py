@@ -136,4 +136,4 @@ while 1:
     i=1<<ID[h];bm&=~i;bk&=~i
   g=post("/move",{"game":g["game"],"move":ch(bm,bk,wm,wk,sd)})
 
-# revision: agent touch
+# revision: agent touch v3 final
