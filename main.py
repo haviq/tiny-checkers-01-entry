@@ -136,4 +136,4 @@ while 1:
     i=1<<ID[h];bm&=~i;bk&=~i
   g=post("/move",{"game":g["game"],"move":ch(bm,bk,wm,wk,sd)})
 
-# engine: bitboard alpha-beta, PST+TT tuned r3
+# engine: bitboard alpha-beta, PST+TT tuned r4 final
