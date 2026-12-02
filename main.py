@@ -94,7 +94,7 @@ def ab(bm,bk,wm,wk,sd,d,al,be):
  v=TT.get(k)
  if v:return v
  NO[0]+=1
- if NO[0]>25000:raise OSError
+ if NO[0]>40000:raise OSError
  mv=gm(bm,bk,wm,wk,sd)
  if not mv:return-100000,None
  if d<=0:
